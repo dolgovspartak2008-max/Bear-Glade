@@ -6,6 +6,12 @@ import { formatRussianPhone } from "@/lib/validation";
 type Property = { id: string; name: string; capacity: number; price: number };
 type Slot = { id: string; startsAt: string; endsAt: string; price: number; maxGuests: number };
 
+function normalizeGuestCount(input: HTMLInputElement, fallback: number) {
+  const count = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : fallback;
+  input.value = String(count);
+  return count;
+}
+
 export function BookingForm({ properties, timeZone, onSuccess }: { properties: Property[]; timeZone: string; onSuccess?: (message: string, telegramUrl?: string | null) => void }) {
   const [propertyId, setPropertyId] = useState(properties[0].id);
   const [slots, setSlots] = useState<Slot[]>([]);
@@ -100,7 +106,7 @@ export function BookingForm({ properties, timeZone, onSuccess }: { properties: P
         <div className="slotList">{preparedSlots.map((slot) => <label className={slotId === slot.id ? "slotOption selected" : "slotOption"} key={slot.id}><input type="radio" name="slot" value={slot.id} checked={slotId === slot.id} onChange={() => setSlotId(slot.id)} /><span>{slot.label}</span><strong>{slot.price.toLocaleString("ru-RU")} ₽</strong></label>)}</div>
       </fieldset>
       <div className="formIntro"><span>02</span><div><strong>Кто едет</strong><small>Проверим вместимость</small></div></div>
-      <div className="guestGrid"><label className="field"><span>Взрослые</span><input name="adults" type="number" min="1" max={property.capacity} value={adults} onChange={(event) => setAdults(Number(event.target.value))} /></label><label className="field"><span>Дети</span><input name="children" type="number" min="0" max={property.capacity} value={children} onChange={(event) => setChildren(Number(event.target.value))} /></label></div>
+      <div className="guestGrid"><label className="field"><span>Взрослые</span><input name="adults" type="number" min="1" max={property.capacity} value={adults} onFocus={(event) => event.currentTarget.select()} onChange={(event) => setAdults(normalizeGuestCount(event.currentTarget, 1))} /></label><label className="field"><span>Дети</span><input name="children" type="number" min="0" max={property.capacity} value={children} onFocus={(event) => event.currentTarget.select()} onChange={(event) => setChildren(normalizeGuestCount(event.currentTarget, 0))} /></label></div>
       {capacityError && <p className="inlineError" role="alert">Для {property.name} максимум {selectedSlot?.maxGuests ?? property.capacity} гостей.</p>}
       <div className="formIntro"><span>03</span><div><strong>Как связаться</strong><small>Подтвердим лично</small></div></div>
       <label className="field"><span>Ваше имя</span><input name="guestName" autoComplete="name" required minLength={2} value={name} aria-invalid={Boolean(fieldErrors.guestName)} aria-describedby={fieldErrors.guestName ? "guest-name-error" : undefined} onChange={(event) => setName(event.target.value)} placeholder="Например, Анна" />{fieldErrors.guestName && <small className="inlineError" id="guest-name-error">Введите имя от 2 до 80 символов</small>}</label>

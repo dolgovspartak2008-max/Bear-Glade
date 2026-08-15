@@ -66,13 +66,13 @@ export default function HomePage() {
       <section className="section shell" id="activities">
         <details className="experienceAccordion">
           <summary><span><small>Всё уже включено</small><strong>{activities.title}</strong></span><i>+</i></summary>
-          <div className="experienceBody"><p>{activities.description}</p><PhotoRail images={activities.images} name="Развлечения на территории" /><ul className="includedChips">{siteConfig.included.map((item) => <li key={item}>{item}</li>)}</ul></div>
+          <div className="experienceBody"><p>{activities.description}</p><PhotoRail images={activities.images} name="Развлечения на территории" /></div>
         </details>
       </section>
 
       <section className="section bath shell" aria-labelledby="bath-title"><div className="bathCopy"><p>Отдых без спешки</p><h2 id="bath-title">{bath.title}</h2><span>{bath.description}</span></div><PhotoRail images={bath.images} name="Настоящая баня и терраса" /></section>
 
-      <section className="section reviews shell" aria-labelledby="reviews-title"><header className="sectionHeading"><p>Демонстрационные отзывы</p><h2 id="reviews-title">Впечатления гостей</h2></header><div className="reviewRail">{siteConfig.reviews.map((review) => <blockquote key={review.author}><p>«{review.text}»</p><footer><strong>{review.author}</strong><span>{review.stay}</span></footer></blockquote>)}</div></section>
+      <section className="section reviews shell" aria-labelledby="reviews-title"><header className="sectionHeading"><p>Демонстрационные отзывы</p><h2 id="reviews-title">Впечатления гостей</h2></header><div className="reviewRail" tabIndex={0} aria-label="Отзывы гостей — прокручивайте в сторону">{siteConfig.reviews.map((review) => <blockquote key={review.author}><p>«{review.text}»</p><footer><strong>{review.author}</strong><span>{review.stay}</span></footer></blockquote>)}</div></section>
 
       <section className="section route shell" aria-labelledby="route-title"><div className="routeMap"><Icon name="pin" size={30} /><strong>Нугуш</strong><span>Точная точка появится после подтверждения</span></div><div className="routeCopy"><p>Как добраться</p><h2 id="route-title">Нугуш, Республика Башкортостан</h2><span>Пока маршрут открывает поиск Нугуша в Яндекс Картах.</span><a className="button secondaryButton" href={contacts.routeUrl} target="_blank" rel="noreferrer">Построить маршрут <Icon name="arrow" size={18} /></a></div></section>
 
