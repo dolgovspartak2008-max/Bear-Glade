@@ -14,7 +14,8 @@ export const siteConfig = {
     phoneRaw: process.env.PUBLIC_PHONE_RAW ?? "+79173620091",
     phoneHref: `tel:${process.env.PUBLIC_PHONE_RAW ?? "+79173620091"}`,
     whatsappUrl: process.env.PUBLIC_WHATSAPP_URL ?? "https://wa.me/79173620091",
-    telegramUrl: "",
+    telegramUrl: process.env.NEXT_PUBLIC_OWNER_TELEGRAM_URL ?? "",
+    vkUrl: process.env.NEXT_PUBLIC_VK_URL ?? "",
     location: "Нугуш, Республика Башкортостан",
     address: "Точный адрес будет добавлен после подтверждения",
     coordinates: null as { lat: number; lng: number } | null,
@@ -60,8 +61,8 @@ export const siteConfig = {
     },
     {
       id: "family-1",
-      name: "Семейный номер №1",
-      kind: "Семейный номер",
+      name: "Номер «Байрам»",
+      kind: "Номер до 6 гостей",
       capacity: 6,
       price: 8900,
       priceTemporary: true,
@@ -72,7 +73,7 @@ export const siteConfig = {
     },
     {
       id: "family-2",
-      name: "Семейный номер №2",
+      name: "Семейный номер",
       kind: "Семейный номер",
       capacity: 6,
       price: 8900,
@@ -95,6 +96,16 @@ export const siteConfig = {
       needsConfirmation: false,
     },
   ],
+  activities: {
+    title: "Развлечения на территории",
+    description: "Бассейн, батут, площадка, качели, беседка и мангальная зона — детям есть чем заняться, взрослым можно спокойно отдыхать.",
+    images: ["/images/activities-2.webp", "/images/activities-1.webp"],
+  },
+  bath: {
+    title: "Баня после насыщенного дня",
+    description: "Настоящий жар, аромат дерева и спокойный вечер на террасе после прогулок по Нугушу.",
+    images: ["/images/bath-1.webp", "/images/bath-terrace.webp", "/images/bath-2.webp"],
+  },
   reviews: [
     { author: "Алексей и Марина", text: "Отметили здесь семейные выходные. Детям было чем заняться, а мы наконец спокойно выдохнули у бассейна.", stay: "Демонстрационный отзыв", placeholder: true },
     { author: "Семья Кузнецовых", text: "В доме тепло и очень по-домашнему. Большой стол собрал всю семью, баня вечером стала лучшей точкой дня.", stay: "Демонстрационный отзыв", placeholder: true },

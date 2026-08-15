@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/manrope/index.css";
-import "@fontsource-variable/oswald/index.css";
+import "@fontsource-variable/montserrat/index.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,8 +18,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 THESIS: «Вечерний огонёк»: реальное место ведёт, интерфейс помогает выбрать; отказ от типовой сетки одинаковых карточек.
 OWN-WORLD: глубокий лес, молочный знак, хвойный зелёный, янтарное дерево; плотные печатные подписи, спокойные прямоугольные действия, фотографии во весь такт.
 STORY: увидеть место, сравнить дома, понять включённые удобства, выбрать свободный интервал, отправить заявку.
-FIRST VIEWPORT: на 375 px круглый логотип сверху, крупное имя слева поверх вечернего фасада, дома остаются видимы справа; главный CTA над компактной лентой условий, booking dock у большого пальца.
-FORM: мобильная гостевая бирка поверх вечерней сцены; кандидат 3, seed 46d0dd75.
+FIRST VIEWPORT: на 375 px фасад остаётся главным визуальным объектом, заголовок не перекрывает дом; условия собраны в компактную сетку.
+FORM: бронирование открывается в доступном модальном окне поверх страницы и не удлиняет лендинг.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 -->` }}
         />

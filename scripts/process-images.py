@@ -1,5 +1,5 @@
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public" / "images"
@@ -44,8 +44,12 @@ CROPS = {
     ],
 }
 
-def save_webp(image: Image.Image, path: Path, quality: int = 86) -> None:
-    image.convert("RGB").save(path, "WEBP", quality=quality, method=6)
+def save_webp(image: Image.Image, path: Path, quality: int = 94, upscale: bool = True) -> None:
+    prepared = image.convert("RGB")
+    if upscale:
+        prepared = prepared.resize((prepared.width * 4, prepared.height * 4), Image.Resampling.LANCZOS)
+        prepared = prepared.filter(ImageFilter.UnsharpMask(radius=1.2, percent=105, threshold=3))
+    prepared.save(path, "WEBP", quality=quality, method=6)
 
 for group, source in SOURCES.items():
     with Image.open(source) as image:
@@ -53,8 +57,11 @@ for group, source in SOURCES.items():
             save_webp(image.crop(box), OUT / f"{group}-{index}.webp")
 
 with Image.open(ROOT / "photo_2026-08-15_23-37-06.jpg") as hero:
-    save_webp(hero, OUT / "hero-1280.webp", 88)
+    save_webp(hero, OUT / "hero-1280.webp", 94, False)
     resized = hero.resize((768, round(hero.height * 768 / hero.width)), Image.Resampling.LANCZOS)
-    save_webp(resized, OUT / "hero-768.webp", 86)
+    save_webp(resized, OUT / "hero-768.webp", 93, False)
 
-print(f"Prepared {sum(map(len, CROPS.values())) + 2} image assets in {OUT}")
+with Image.open(ROOT / "bath-terrace-original.png") as terrace:
+    save_webp(terrace, OUT / "bath-terrace.webp", 94, False)
+
+print(f"Prepared {sum(map(len, CROPS.values())) + 3} image assets in {OUT}")

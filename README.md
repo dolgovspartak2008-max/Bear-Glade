@@ -28,7 +28,10 @@ pnpm dev
 - `TELEGRAM_ADMIN_ID` — единственный Telegram ID администратора;
 - `TELEGRAM_WEBHOOK_SECRET` — длинный случайный секрет webhook;
 - `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME` — username бота без `@`;
+- `NEXT_PUBLIC_OWNER_TELEGRAM_URL`, `NEXT_PUBLIC_VK_URL` — необязательные ссылки владельца; пустые ссылки не показываются;
 - `PUBLIC_PHONE_DISPLAY`, `PUBLIC_PHONE_RAW`, `PUBLIC_WHATSAPP_URL` — публичные контакты.
+
+На Vercel обязательно задайте `DATABASE_URL` и Telegram-переменные в настройках проекта. Сборка не запускает `prisma generate`: готовый клиент хранится в `generated/prisma`, поэтому установка не зависит от пути конфигурации Vercel.
 
 Webhook направляется на `https://ваш-домен/api/telegram/webhook` и должен передавать заголовок `X-Telegram-Bot-Api-Secret-Token` со значением `TELEGRAM_WEBHOOK_SECRET`.
 

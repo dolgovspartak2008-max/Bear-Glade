@@ -2,15 +2,17 @@
 
 import type { ReactNode } from "react";
 
-export function PropertyBookingLink({ propertyId, label, children }: { propertyId: string; label: string; children: ReactNode }) {
+export function BookingButton({ propertyId, className = "button", label, children }: { propertyId?: string; className?: string; label?: string; children: ReactNode }) {
   return (
-    <a
-      className="storyLink"
-      href="#booking"
+    <button
+      type="button"
+      className={className}
       aria-label={label}
-      onClick={() => window.dispatchEvent(new CustomEvent("select-booking-property", { detail: propertyId }))}
+      onClick={() => window.dispatchEvent(new CustomEvent("open-booking", { detail: propertyId ?? null }))}
     >
       {children}
-    </a>
+    </button>
   );
 }
+
+export const PropertyBookingLink = BookingButton;

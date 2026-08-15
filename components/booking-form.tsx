@@ -6,7 +6,7 @@ import { formatRussianPhone } from "@/lib/validation";
 type Property = { id: string; name: string; capacity: number; price: number };
 type Slot = { id: string; startsAt: string; endsAt: string; price: number; maxGuests: number };
 
-export function BookingForm({ properties, timeZone }: { properties: Property[]; timeZone: string }) {
+export function BookingForm({ properties, timeZone, onSuccess }: { properties: Property[]; timeZone: string; onSuccess?: (message: string, telegramUrl?: string | null) => void }) {
   const [propertyId, setPropertyId] = useState(properties[0].id);
   const [slots, setSlots] = useState<Slot[]>([]);
   const [slotId, setSlotId] = useState("");
@@ -76,6 +76,7 @@ export function BookingForm({ properties, timeZone }: { properties: Property[]; 
       }
       setResult({ type: "success", message: data.message, telegramUrl: data.telegramUrl });
       setSlots((current) => current.filter((slot) => slot.id !== slotId)); setSlotId("");
+      onSuccess?.(data.message, data.telegramUrl);
     } catch (error) { setResult({ type: "error", message: error instanceof Error ? error.message : "Не удалось отправить заявку" }); }
     finally { setSubmitting(false); }
   }
