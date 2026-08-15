@@ -1,0 +1,77 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../generated/prisma"
+  runtime             = "nodejs"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SlotStatus {
+  available
+  pending
+  confirmed
+  rejected
+  cancelled
+  closed
+}
+
+enum BookingStatus {
+  pending
+  confirmed
+  rejected
+  cancelled
+}
+
+model Slot {
+  id          String      @id @default(cuid())
+  propertyId  String
+  startsAt    DateTime    @db.Timestamptz(3)
+  endsAt      DateTime    @db.Timestamptz(3)
+  price       Int
+  maxGuests   Int
+  status      SlotStatus  @default(available)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  bookings    Booking[]
+
+  @@unique([propertyId, startsAt, endsAt])
+  @@index([propertyId, status, startsAt])
+}
+
+model Booking {
+  id                  String        @id @default(cuid())
+  slotId              String
+  status              BookingStatus @default(pending)
+  activeKey           String?
+  adults              Int
+  children            Int
+  totalGuests         Int
+  guestName           String
+  guestPhone          String
+  contactMethod       String
+  consentAt           DateTime
+  guestTokenHash      String        @unique
+  guestTelegramChatId BigInt?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  slot                Slot          @relation(fields: [slotId], references: [id], onDelete: Restrict)
+
+  @@unique([slotId, activeKey])
+  @@index([status, createdAt])
+}
+
+model TelegramSession {
+  chatId    BigInt   @id
+  state     Json
+  updatedAt DateTime @updatedAt
+}
+
+model RateLimitBucket {
+  key         String   @id
+  count       Int
+  windowStart DateTime
+}

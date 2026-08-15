@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: medvezhya_polyana
+      POSTGRES_USER: medvezhya
+      POSTGRES_PASSWORD: medvezhya_local
+    ports:
+      - "5432:5432"
+    volumes:
+      - medvezhya_postgres_v18:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medvezhya -d medvezhya_polyana"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  medvezhya_postgres_v18:
