@@ -11,3 +11,11 @@
 button,a,summary{touch-action:manipulation}.button:disabled{opacity:.48;cursor:not-allowed}
 h2{letter-spacing:-.035em}.hero h1{letter-spacing:-.04em}.sectionHeading>p,.bathCopy>p,.routeCopy>p,.contactGrid>div>p{color:#884c13}.reviewRail footer span{color:#566159}.formIntro small{color:#566159}
 html:has(.bookingDialog[open]){overflow:hidden}
+@keyframes heroLightIn{from{opacity:.58}to{opacity:0}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--forest);pointer-events:none;animation:heroLightIn 1.4s cubic-bezier(.16,1,.3,1) both}
+.heroImage{object-position:70% center}
+.bath .photoRail figure:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.bath .photoRail figure:first-child img{object-position:center 44%}
+.socialLinks:empty{display:none}
+@media (min-width:760px){.heroImage{object-position:center}.bath .photoRail figure:first-child{grid-column:auto;aspect-ratio:4/5}.footerGrid{grid-template-columns:1fr auto}.footer details{grid-column:2;justify-self:end}}
+@media (prefers-reduced-motion:reduce){.hero::after{animation-duration:.18s!important}}

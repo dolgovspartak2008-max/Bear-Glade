@@ -5,6 +5,7 @@ const css = readFileSync("app/globals.css", "utf8");
 const layout = readFileSync("app/layout.tsx", "utf8");
 const page = readFileSync("app/page.tsx", "utf8");
 const bookingForm = readFileSync("components/booking-form.tsx", "utf8");
+const site = readFileSync("config/site.ts", "utf8");
 
 describe("mobile UI regressions", () => {
   it("does not depend on a deployment URL for metadata", () => {
@@ -15,14 +16,6 @@ describe("mobile UI regressions", () => {
   it("shows every photo inside a mobile grid", () => {
     expect(css).toContain(".photoRail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))");
     expect(css).not.toContain(".photoRail,.reviewRail{");
-  });
-
-  it("keeps reviews horizontally scrollable with a visible scrollbar", () => {
-    expect(css).toContain(".reviewRail{display:grid;grid-auto-flow:column");
-    expect(css).toContain("overflow-x:auto");
-    expect(css).toContain("scrollbar-width:thin");
-    expect(css).not.toContain(".reviewRail::-webkit-scrollbar{display:none}");
-    expect(page).toContain('className="reviewRail" tabIndex={0}');
   });
 
   it("does not repeat the entertainment service list", () => {
@@ -38,6 +31,34 @@ describe("mobile UI regressions", () => {
   it("keeps the hero title inside narrow screens", () => {
     expect(css).toContain("font-size:clamp(2.5rem,13vw,5.6rem)");
     expect(css).not.toContain("15.6vw");
+  });
+
+  it("moves the houses left inside the mobile hero crop", () => {
+    expect(css).toContain(".heroImage{object-position:70% center}");
+  });
+
+  it("reveals the hero from dark while keeping reduced motion brief", () => {
+    expect(css).toContain(".hero::after{");
+    expect(css).toContain("animation:heroLightIn 1.4s cubic-bezier(.16,1,.3,1) both");
+    expect(css).toContain("@keyframes heroLightIn{from{opacity:.58}to{opacity:0}}");
+    expect(css).toContain(".hero::after{animation-duration:.18s!important}");
+  });
+
+  it("does not present placeholder reviews as genuine guest feedback", () => {
+    expect(page).not.toContain('className="section reviews shell"');
+    expect(page).not.toContain("siteConfig.reviews.map");
+    expect(page).not.toContain("Демонстрационные отзывы");
+    expect(site).not.toContain('stay: "Демонстрационный отзыв"');
+  });
+
+  it("does not repeat phone and WhatsApp links in the footer", () => {
+    expect(page.match(/contacts\.phoneHref/g)).toHaveLength(1);
+    expect(page.match(/contacts\.whatsappUrl/g)).toHaveLength(1);
+  });
+
+  it("uses an editorial bath gallery with the stronger guest photo", () => {
+    expect(site).toContain('images: ["/images/bath-terrace.webp", "/images/bath-4.webp", "/images/bath-1.webp"]');
+    expect(css).toContain(".bath .photoRail figure:first-child{grid-column:1/-1");
   });
 
   it("does not flash footer links white on hover", () => {

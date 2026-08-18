@@ -104,13 +104,8 @@ export const siteConfig = {
   bath: {
     title: "Баня после насыщенного дня",
     description: "Настоящий жар, аромат дерева и спокойный вечер на террасе после прогулок по Нугушу.",
-    images: ["/images/bath-1.webp", "/images/bath-terrace.webp", "/images/bath-2.webp"],
+    images: ["/images/bath-terrace.webp", "/images/bath-4.webp", "/images/bath-1.webp"],
   },
-  reviews: [
-    { author: "Алексей и Марина", text: "Отметили здесь семейные выходные. Детям было чем заняться, а мы наконец спокойно выдохнули у бассейна.", stay: "Демонстрационный отзыв", placeholder: true },
-    { author: "Семья Кузнецовых", text: "В доме тепло и очень по-домашнему. Большой стол собрал всю семью, баня вечером стала лучшей точкой дня.", stay: "Демонстрационный отзыв", placeholder: true },
-    { author: "Ольга", text: "Понравились натуральное дерево, чистота и детали с башкирским характером. Хочется вернуться летом.", stay: "Демонстрационный отзыв", placeholder: true },
-  ],
   publishingNotes: {
     pricesNeedConfirmation: true,
     addressNeedsConfirmation: true,

@@ -13,7 +13,7 @@ const photoDescriptions: Record<string, readonly string[]> = {
   "Семейный номер": ["Двуспальная и двухъярусные кровати", "Большая семейная обеденная зона", "Душевая комната семейного номера", "Башкирский декор в деревянном интерьере"],
   "Номер «Брусника»": ["Светлая спальная зона с деревянной перегородкой", "Компактная кухня номера", "Диван и зона отдыха", "Обеденная зона номера"],
   "Развлечения на территории": ["Бассейн на территории гостевых домов", "Детский батут и игровая площадка"],
-  "Настоящая баня и терраса": ["Дровяная печь с камнями в бане", "Гости в банных халатах на деревянной террасе", "Деревянная парная настоящей бани"],
+  "Настоящая баня и терраса": ["Гости отдыхают на деревянной террасе бани", "Гости в деревянной парной", "Дровяная печь с камнями в бане"],
 };
 
 function PhotoRail({ images, name }: { images: readonly string[]; name: string }) {
@@ -72,13 +72,11 @@ export default function HomePage() {
 
       <section className="section bath shell" aria-labelledby="bath-title"><div className="bathCopy"><p>Отдых без спешки</p><h2 id="bath-title">{bath.title}</h2><span>{bath.description}</span></div><PhotoRail images={bath.images} name="Настоящая баня и терраса" /></section>
 
-      <section className="section reviews shell" aria-labelledby="reviews-title"><header className="sectionHeading"><p>Демонстрационные отзывы</p><h2 id="reviews-title">Впечатления гостей</h2></header><div className="reviewRail" tabIndex={0} aria-label="Отзывы гостей — прокручивайте в сторону">{siteConfig.reviews.map((review) => <blockquote key={review.author}><p>«{review.text}»</p><footer><strong>{review.author}</strong><span>{review.stay}</span></footer></blockquote>)}</div></section>
-
       <section className="section route shell" aria-labelledby="route-title"><div className="routeMap"><Icon name="pin" size={30} /><strong>Нугуш</strong><span>Точная точка появится после подтверждения</span></div><div className="routeCopy"><p>Как добраться</p><h2 id="route-title">Нугуш, Республика Башкортостан</h2><span>Пока маршрут открывает поиск Нугуша в Яндекс Картах.</span><a className="button secondaryButton" href={contacts.routeUrl} target="_blank" rel="noreferrer">Построить маршрут <Icon name="arrow" size={18} /></a></div></section>
 
       <section className="contacts" id="contacts"><div className="shell contactGrid"><div><p>Связаться с администратором</p><h2>{contacts.phoneDisplay}</h2><span>{contacts.location}<br />Ежедневно: {contacts.responseHours}</span></div><div className="contactActions"><BookingButton>Забронировать</BookingButton><a className="button secondaryButton" href={contacts.phoneHref}><Icon name="phone" /> Позвонить</a><a className="whatsappLink" href={contacts.whatsappUrl} target="_blank" rel="noreferrer">Написать в WhatsApp</a></div></div></section>
 
-      <footer className="footer"><div className="shell footerGrid"><div className="footerBrand"><Image src={brand.logo} alt="Медвежья поляна" width={88} height={88} /><span>{contacts.location}</span></div><div className="socialLinks"><a href={contacts.phoneHref}>Телефон</a><a href={contacts.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>{contacts.vkUrl && <a href={contacts.vkUrl}>ВКонтакте</a>}{contacts.telegramUrl && <a href={contacts.telegramUrl}>Telegram</a>}</div><details><summary>Обработка персональных данных</summary><p>Данные формы используются только для обработки заявки и связи с гостем.</p></details></div></footer>
+      <footer className="footer"><div className="shell footerGrid"><div className="footerBrand"><Image src={brand.logo} alt="Медвежья поляна" width={88} height={88} /><span>{contacts.location}</span></div><div className="socialLinks">{contacts.vkUrl && <a href={contacts.vkUrl}>ВКонтакте</a>}{contacts.telegramUrl && <a href={contacts.telegramUrl}>Telegram</a>}</div><details><summary>Обработка персональных данных</summary><p>Данные формы используются только для обработки заявки и связи с гостем.</p></details></div></footer>
 
       <BookingModal properties={bookingProperties} timeZone={siteConfig.timeZone} />
     </main>
