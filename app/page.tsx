@@ -24,20 +24,20 @@ function PropertyAccordion({ property, first }: { property: PropertyConfig; firs
   return (
     <details className="propertyAccordion" open={first} id={property.id} name="properties">
       <summary>
-        <span><strong>{property.name}</strong><small>{property.kind}</small></span>
-        <span className="propertyFacts"><b>до {property.capacity}</b><em>от {property.price.toLocaleString("ru-RU")} ₽</em><i>+</i></span>
+        <span><strong>{property.name}</strong><small>{property.kind}</small><small>{property.bestFor}</small></span>
+        <span className="propertyFacts"><b>до {property.capacity} гостей</b><small>{property.keyFact}</small><em>{property.priceTemporary ? "Ориентировочно от" : "От"} {property.price.toLocaleString("ru-RU")} ₽ / сутки</em><i>+</i></span>
       </summary>
       <div className="accordionBody">
         <PhotoRail images={property.images} name={property.name} />
-        <div className="propertyCopy"><p>{property.description}</p><ul>{property.amenities.map((item) => <li key={item}>{item}</li>)}</ul><small>Цена временная, за сутки</small><BookingButton propertyId={property.id}>Забронировать <Icon name="arrow" size={18} /></BookingButton></div>
+        <div className="propertyCopy"><p>{property.description}</p><ul>{property.amenities.map((item) => <li key={item}>{item}</li>)}</ul><BookingButton propertyId={property.id}>Проверить даты этого варианта <Icon name="arrow" size={18} /></BookingButton></div>
       </div>
     </details>
   );
 }
 
 export default function HomePage() {
-  const { brand, contacts, properties, activities, bath } = siteConfig;
-  const bookingProperties = properties.map(({ id, name, capacity, price }) => ({ id, name, capacity, price }));
+  const { brand, contacts, policies, properties, activities, bath } = siteConfig;
+  const bookingProperties = properties.map(({ id, name, capacity, price, priceTemporary }) => ({ id, name, capacity, price, priceTemporary }));
   return (
     <main id="top">
       <section className="hero" aria-labelledby="hero-title">
@@ -46,14 +46,14 @@ export default function HomePage() {
         <header className="header shell">
           <a className="brand" href="#top" aria-label="Медвежья поляна — на главную"><Image src={brand.logo} alt="Официальный логотип «Медвежья поляна»" width={82} height={82} priority /><span>Гостевые дома<br />на Нугуше</span></a>
           <nav className="desktopNav" aria-label="Основная навигация">{nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav>
-          <BookingButton className="button buttonSmall headerCta">Забронировать</BookingButton>
-          <details className="mobileNav"><summary aria-label="Открыть меню"><Icon name="menu" /></summary><nav>{nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}<BookingButton>Забронировать</BookingButton></nav></details>
+          <BookingButton className="button buttonSmall headerCta">Проверить свободные даты</BookingButton>
+          <details className="mobileNav"><summary aria-label="Открыть меню"><Icon name="menu" /></summary><nav>{nav.map(([label, href]) => <a href={href} key={href}>{label}</a>)}<BookingButton>Проверить свободные даты</BookingButton></nav></details>
         </header>
         <div className="heroContent shell">
           <p className="eyebrow">{brand.eyebrow}</p>
           <h1 id="hero-title">{brand.titleLines.map((line) => <span key={line}>{line}</span>)}</h1>
           <p className="heroLead">{brand.heroText}</p>
-          <a className="heroHouseLink" href="#houses">Выбрать домик <Icon name="arrow" size={18} /></a>
+          <div className="heroActions"><BookingButton>Проверить свободные даты</BookingButton><a className="heroHouseLink" href="#houses">Выбрать домик <Icon name="arrow" size={18} /></a></div>
         </div>
         <div className="infoPanel shell"><div><Icon name="pin" /><span>Башкортостан<small>Нугуш</small></span></div><div><Icon name="wifi" /><span>Бесплатный<small>Wi-Fi</small></span></div><div><Icon name="parking" /><span>Бесплатная<small>парковка</small></span></div><div><Icon name="paw" /><span>С детьми<small>и животными</small></span></div></div>
       </section>
@@ -72,11 +72,23 @@ export default function HomePage() {
 
       <section className="section bath shell" aria-labelledby="bath-title"><div className="bathCopy"><p>Отдых без спешки</p><h2 id="bath-title">{bath.title}</h2><span>{bath.description}</span></div><PhotoRail images={bath.images} name="Настоящая баня и терраса" /></section>
 
-      <section className="section route shell" aria-labelledby="route-title"><div className="routeMap"><Icon name="pin" size={30} /><strong>Нугуш</strong><span>Точная точка появится после подтверждения</span></div><div className="routeCopy"><p>Как добраться</p><h2 id="route-title">Нугуш, Республика Башкортостан</h2><span>Пока маршрут открывает поиск Нугуша в Яндекс Картах.</span><a className="button secondaryButton" href={contacts.routeUrl} target="_blank" rel="noreferrer">Построить маршрут <Icon name="arrow" size={18} /></a></div></section>
+      <section className="section stayFacts shell" aria-labelledby="stay-facts-title">
+        <header className="sectionHeading">
+          <h2 id="stay-facts-title">Что важно знать до поездки</h2>
+        </header>
+        <dl>
+          <div><dt>Заезд и выезд</dt><dd>{policies.checkIn}, {policies.checkOut}</dd></div>
+          <div><dt>Семейный отдых</dt><dd>Можно с детьми и животными</dd></div>
+          <div><dt>На территории</dt><dd>Парковка и Wi‑Fi включены</dd></div>
+          <div><dt>Оплата</dt><dd>На сайте оплата не требуется</dd></div>
+        </dl>
+      </section>
 
-      <section className="contacts" id="contacts"><div className="shell contactGrid"><div><p>Связаться с администратором</p><h2>{contacts.phoneDisplay}</h2><span>{contacts.location}<br />Ежедневно: {contacts.responseHours}</span></div><div className="contactActions"><BookingButton>Забронировать</BookingButton><a className="button secondaryButton" href={contacts.phoneHref}><Icon name="phone" /> Позвонить</a><a className="whatsappLink" href={contacts.whatsappUrl} target="_blank" rel="noreferrer">Написать в WhatsApp</a></div></div></section>
+      <section className="section route shell" aria-labelledby="route-title"><div className="routeMap"><Icon name="pin" size={30} /><strong>Нугуш</strong><span>Точную точку отправим после подтверждения</span></div><div className="routeCopy"><p>Как добраться</p><h2 id="route-title">Нугуш, Республика Башкортостан</h2><span>Точную точку на карте администратор отправит после подтверждения заявки. Пока ссылка открывает Нугуш в Яндекс Картах.</span><a className="button secondaryButton" href={contacts.routeUrl} target="_blank" rel="noreferrer">Построить маршрут <Icon name="arrow" size={18} /></a></div></section>
 
-      <footer className="footer"><div className="shell footerGrid"><div className="footerBrand"><Image src={brand.logo} alt="Медвежья поляна" width={88} height={88} /><span>{contacts.location}</span></div><div className="socialLinks">{contacts.vkUrl && <a href={contacts.vkUrl}>ВКонтакте</a>}{contacts.telegramUrl && <a href={contacts.telegramUrl}>Telegram</a>}</div><details><summary>Обработка персональных данных</summary><p>Данные формы используются только для обработки заявки и связи с гостем.</p></details></div></footer>
+      <section className="contacts" id="contacts"><div className="shell contactGrid"><div><p>Связаться с администратором</p><h2>{contacts.phoneDisplay}</h2><span>{contacts.location}<br />{contacts.responseHours}{contacts.responseHoursTemporary && <><br />Уточните актуальное время у администратора.</>}</span></div><div className="contactActions"><BookingButton>Забронировать</BookingButton><a className="button secondaryButton" href={contacts.phoneHref}><Icon name="phone" /> Позвонить</a><a className="whatsappLink" href={contacts.whatsappUrl} target="_blank" rel="noreferrer">Написать в WhatsApp</a></div></div></section>
+
+      <footer className="footer"><div className="shell footerGrid"><div className="footerBrand"><Image src={brand.logo} alt="Медвежья поляна" width={88} height={88} /><span>{contacts.location}</span></div><div className="socialLinks">{contacts.vkUrl && <a href={contacts.vkUrl}>ВКонтакте</a>}{contacts.telegramUrl && <a href={contacts.telegramUrl}>Telegram</a>}</div><details><summary>Обработка персональных данных</summary><p>Имя, телефон, размер группы, выбранный вариант и интервал используются только для обработки заявки. Данные хранятся только на время обработки заявки; согласие можно отозвать по телефону {contacts.phoneDisplay}.</p></details></div></footer>
 
       <BookingModal properties={bookingProperties} timeZone={siteConfig.timeZone} />
     </main>

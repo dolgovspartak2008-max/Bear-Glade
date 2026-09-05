@@ -70,4 +70,32 @@ describe("mobile UI regressions", () => {
     expect(bookingForm).toContain("input.value = String(count)");
     expect(bookingForm.match(/normalizeGuestCount\(event\.currentTarget/g)).toHaveLength(2);
   });
+
+  it("uses one availability-first CTA", () => {
+    expect(page.match(/Проверить свободные даты/g)?.length).toBeGreaterThanOrEqual(3);
+    expect(page).toContain("Выбрать домик");
+  });
+
+  it("discloses provisional prices where users compare", () => {
+    expect(page).toContain('property.priceTemporary ? "Ориентировочно от"');
+    expect(page).toContain("₽ / сутки");
+  });
+
+  it("does not repeat response-hours wording", () => {
+    expect(page).not.toContain("Ежедневно: {contacts.responseHours}");
+    expect(page).toContain("contacts.responseHoursTemporary");
+  });
+
+  it("adds practical stay facts without fabricated reviews", () => {
+    expect(page).toContain('className="section stayFacts shell"');
+    expect(page).toContain("Что важно знать до поездки");
+    expect(page).not.toContain('className="section reviews shell"');
+  });
+
+  it("exposes family comparison facts in every property", () => {
+    expect(site.match(/bestFor:/g)).toHaveLength(5);
+    expect(site.match(/keyFact:/g)).toHaveLength(5);
+    expect(page).toContain("property.bestFor");
+    expect(page).toContain("property.keyFact");
+  });
 });
