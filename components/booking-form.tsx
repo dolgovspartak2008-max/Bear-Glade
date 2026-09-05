@@ -68,6 +68,8 @@ export function BookingForm({ properties, timeZone, contacts, policies, onSucces
       setSlots([]);
       setSlotsError("");
       setSlotId("");
+      setSlotsVersion((value) => value + 1);
+      setResult(null);
     }
 
     window.addEventListener("select-booking-property", selectProperty);
@@ -117,6 +119,7 @@ export function BookingForm({ properties, timeZone, contacts, policies, onSucces
     setSlots([]);
     setSlotsError("");
     setSlotId("");
+    setResult(null);
   }
 
   return (
@@ -129,7 +132,7 @@ export function BookingForm({ properties, timeZone, contacts, policies, onSucces
           <p className="slotPolicy">Заезд {policies.checkIn}, выезд {policies.checkOut}</p>
           {slotsError && <div className="formMessage error" role="alert"><p>{slotsError}</p><div className="availabilityActions"><button type="button" onClick={retrySlots}>Попробовать снова</button><a href={contacts.phoneHref}>Позвонить</a><a href={contacts.whatsappUrl} target="_blank" rel="noreferrer">Написать в WhatsApp</a></div></div>}
           {!slotsError && preparedSlots.length === 0 && <div className="slotState"><p>Свободных интервалов пока нет. Позвоните — администратор подскажет ближайшие даты.</p><div className="availabilityActions"><a href={contacts.phoneHref}>Позвонить</a><a href={contacts.whatsappUrl} target="_blank" rel="noreferrer">Написать в WhatsApp</a></div></div>}
-          {!slotsError && <div className="slotList">{preparedSlots.map((slot) => <label className={slotId === slot.id ? "slotOption selected" : "slotOption"} key={slot.id}><input type="radio" name="slot" value={slot.id} checked={slotId === slot.id} onChange={() => setSlotId(slot.id)} /><span>{slot.label}</span><strong>{property.priceTemporary ? "Ориентировочно" : ""} {slot.price.toLocaleString("ru-RU")} ₽</strong></label>)}</div>}
+          {!slotsError && <div className="slotList">{preparedSlots.map((slot) => <label className={slotId === slot.id ? "slotOption selected" : "slotOption"} key={slot.id}><input type="radio" name="slot" value={slot.id} checked={slotId === slot.id} onChange={() => { setSlotId(slot.id); setResult(null); }} /><span>{slot.label}</span><strong>{property.priceTemporary ? "Ориентировочно" : ""} {slot.price.toLocaleString("ru-RU")} ₽</strong></label>)}</div>}
         </>}
       </fieldset>
       {selectedSlot && (
@@ -144,9 +147,9 @@ export function BookingForm({ properties, timeZone, contacts, policies, onSucces
           <label className="consent"><input name="consent" type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)} /><span>Согласен(на) на обработку персональных данных для ответа на заявку</span></label>
           <button className="button submitButton" disabled={submitting || !slotId || capacityError || !consent} type="submit">{submitting ? "Закрепляем время…" : "Отправить заявку"}</button>
           <p className="formFineprint">Слот сразу закроется до решения администратора. Оплата на сайте не требуется.</p>
-          {result && <div className={`formMessage ${result.type}`} aria-live="polite"><strong>{result.type === "success" ? "Время закреплено" : "Заявка не отправлена"}</strong><p>{result.message}</p>{result.telegramUrl && <a className="button secondaryButton" href={result.telegramUrl} target="_blank" rel="noreferrer">Получать статус в Telegram</a>}</div>}
         </div>
       )}
+      {result && <div className={`formMessage ${result.type}`} aria-live="polite"><strong>{result.type === "success" ? "Время закреплено" : "Заявка не отправлена"}</strong><p>{result.message}</p>{result.telegramUrl && <a className="button secondaryButton" href={result.telegramUrl} target="_blank" rel="noreferrer">Получать статус в Telegram</a>}</div>}
     </form>
   );
 }

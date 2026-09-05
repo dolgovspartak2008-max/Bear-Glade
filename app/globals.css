@@ -14,6 +14,11 @@ html:has(.bookingDialog[open]){overflow:hidden}
 @keyframes heroLightIn{from{opacity:.58}to{opacity:0}}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--forest);pointer-events:none;animation:heroLightIn 1.4s cubic-bezier(.16,1,.3,1) both}
 .heroImage{object-position:70% center}
+.formIntro small{font-size:.875rem}
+.contactMethods span{height:100%;display:grid;place-items:center;border:1px solid #c6cabf;border-radius:12px;font-size:.875rem}
+.consent{display:flex;align-items:start;gap:10px;font-size:.875rem}
+.dialogLead{font-size:.875rem}
+.contactMethods input:focus-visible+span{outline:3px solid #e7b867;outline-offset:3px}
 .bath .photoRail figure:first-child{grid-column:auto;aspect-ratio:16/10}
 .bath .photoRail figure:first-child img{object-position:center 44%}
 .socialLinks:empty{display:none}

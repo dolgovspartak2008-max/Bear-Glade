@@ -154,4 +154,28 @@ describe("mobile UI regressions", () => {
   it("keeps recovery actions large enough to tap", () => {
     expect(css).toContain(".availabilityActions>button,.availabilityActions>a{min-height:48px");
   });
+
+  it("refreshes availability when reopening the current property", () => {
+    expect(bookingForm).toMatch(/function selectProperty[\s\S]*setSlotsVersion\(\(value\) => value \+ 1\)[\s\S]*window\.addEventListener/);
+  });
+
+  it("keeps submission errors visible outside slot-gated details", () => {
+    expect(bookingForm).toMatch(/<\/div>\s*\)\}\s*\{result && <div className=\{`formMessage/);
+  });
+
+  it("does not promise an unimplemented retention period", () => {
+    expect(page).not.toContain("Данные хранятся только на время обработки заявки");
+    expect(page).toContain("Срок хранения и порядок удаления данных уточняйте у владельца");
+  });
+
+  it("keeps all high-stakes form copy at least fourteen pixels", () => {
+    expect(css).toContain(".formIntro small{font-size:.875rem");
+    expect(css).toContain(".contactMethods span{height:100%;display:grid;place-items:center;border:1px solid #c6cabf;border-radius:12px;font-size:.875rem");
+    expect(css).toContain(".consent{display:flex;align-items:start;gap:10px;font-size:.875rem");
+    expect(css).toContain(".dialogLead{font-size:.875rem");
+  });
+
+  it("shows keyboard focus on contact-method choices", () => {
+    expect(css).toContain(".contactMethods input:focus-visible+span{");
+  });
 });
