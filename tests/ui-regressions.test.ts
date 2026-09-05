@@ -14,9 +14,34 @@ describe("mobile UI regressions", () => {
     expect(layout).not.toContain("NEXT_PUBLIC_SITE_URL");
   });
 
-  it("shows every photo inside a mobile grid", () => {
-    expect(css).toContain(".photoRail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))");
-    expect(css).not.toContain(".photoRail,.reviewRail{");
+  it("uses a horizontal snap rail for mobile photos and a desktop grid", () => {
+    expect(css).toContain(".photoRail{display:grid;grid-auto-flow:column;grid-auto-columns:86%");
+    expect(css).toContain("scroll-snap-type:x mandatory");
+    expect(css).toContain(".photoRail{grid-auto-flow:initial;grid-auto-columns:initial;grid-template-columns:repeat(4,1fr);overflow:visible;padding-bottom:0}");
+  });
+
+  it("keeps the desktop hero within the viewport", () => {
+    expect(css).not.toContain(".hero{min-height:820px}");
+    expect(css).toContain(".hero{min-height:100svh}");
+    expect(css).toContain("font-size:clamp(5.2rem,7vw,6rem)");
+    expect(css).not.toContain("letter-spacing:-.075em");
+  });
+
+  it("keeps booking labels and states readable", () => {
+    expect(css).toContain(".field>span,.slotFieldset legend,.contactMethods legend{font-size:.875rem");
+    expect(css).toContain(".slotState,.formMessage{font-size:1rem");
+    expect(css).toContain(".formFineprint,.inlineError{font-size:.875rem");
+  });
+
+  it("styles the new comparison, trust, and progressive booking groups", () => {
+    expect(css).toContain(".heroActions{");
+    expect(css).toContain(".stayFacts dl{");
+    expect(css).toContain(".bookingDetails{");
+    expect(css).toContain(".slotPolicy{");
+  });
+
+  it("does not ship dead review styles without reviews", () => {
+    expect(css).not.toContain(".reviewRail");
   });
 
   it("does not repeat the entertainment service list", () => {
@@ -59,7 +84,7 @@ describe("mobile UI regressions", () => {
 
   it("uses an editorial bath gallery with the stronger guest photo", () => {
     expect(site).toContain('images: ["/images/bath-terrace.webp", "/images/bath-4.webp", "/images/bath-1.webp"]');
-    expect(css).toContain(".bath .photoRail figure:first-child{grid-column:1/-1");
+    expect(css).toContain(".bath .photoRail figure:first-child{grid-column:auto;aspect-ratio:16/10}");
   });
 
   it("does not flash footer links white on hover", () => {
