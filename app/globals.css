@@ -19,3 +19,4 @@ html:has(.bookingDialog[open]){overflow:hidden}
 .socialLinks:empty{display:none}
 @media (min-width:760px){.heroImage{object-position:center}.bath .photoRail figure:first-child{grid-column:auto;aspect-ratio:4/5}.footerGrid{grid-template-columns:1fr auto}.footer details{grid-column:2;justify-self:end}}
 @media (prefers-reduced-motion:reduce){.hero::after{animation-duration:.18s!important}}
+ .availabilityActions{display:flex;flex-wrap:wrap;gap:8px}.availabilityActions>button,.availabilityActions>a{min-height:48px;padding:0 14px;border:1px solid #c6cabf;border-radius:12px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:750}

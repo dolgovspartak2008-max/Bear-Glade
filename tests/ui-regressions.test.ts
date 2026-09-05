@@ -125,4 +125,8 @@ describe("mobile UI regressions", () => {
   it("marks provisional slot prices", () => {
     expect(bookingForm).toContain('property.priceTemporary ? "Ориентировочно" : ""');
   });
+
+  it("keeps recovery actions large enough to tap", () => {
+    expect(css).toContain(".availabilityActions>button,.availabilityActions>a{min-height:48px");
+  });
 });
