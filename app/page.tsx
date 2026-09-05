@@ -90,7 +90,12 @@ export default function HomePage() {
 
       <footer className="footer"><div className="shell footerGrid"><div className="footerBrand"><Image src={brand.logo} alt="Медвежья поляна" width={88} height={88} /><span>{contacts.location}</span></div><div className="socialLinks">{contacts.vkUrl && <a href={contacts.vkUrl}>ВКонтакте</a>}{contacts.telegramUrl && <a href={contacts.telegramUrl}>Telegram</a>}</div><details><summary>Обработка персональных данных</summary><p>Имя, телефон, размер группы, выбранный вариант и интервал используются только для обработки заявки. Данные хранятся только на время обработки заявки; согласие можно отозвать по телефону {contacts.phoneDisplay}.</p></details></div></footer>
 
-      <BookingModal properties={bookingProperties} timeZone={siteConfig.timeZone} />
+      <BookingModal
+        properties={bookingProperties}
+        timeZone={siteConfig.timeZone}
+        contacts={siteConfig.contacts}
+        policies={siteConfig.policies}
+      />
     </main>
   );
 }

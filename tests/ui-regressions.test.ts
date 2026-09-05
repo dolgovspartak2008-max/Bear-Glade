@@ -5,6 +5,7 @@ const css = readFileSync("app/globals.css", "utf8");
 const layout = readFileSync("app/layout.tsx", "utf8");
 const page = readFileSync("app/page.tsx", "utf8");
 const bookingForm = readFileSync("components/booking-form.tsx", "utf8");
+const modal = readFileSync("components/booking-modal.tsx", "utf8");
 const site = readFileSync("config/site.ts", "utf8");
 
 describe("mobile UI regressions", () => {
@@ -97,5 +98,31 @@ describe("mobile UI regressions", () => {
     expect(site.match(/keyFact:/g)).toHaveLength(5);
     expect(page).toContain("property.bestFor");
     expect(page).toContain("property.keyFact");
+  });
+
+  it("offers recovery and hides later steps until a slot is selected", () => {
+    expect(bookingForm).toContain("Попробовать снова");
+    expect(bookingForm).toContain("Написать в WhatsApp");
+    expect(bookingForm).toContain("Позвонить");
+    expect(bookingForm).toContain("{selectedSlot && (");
+    expect(bookingForm).toContain('className="bookingDetails"');
+  });
+
+  it("passes contact and stay policy truth into the booking form", () => {
+    expect(page).toContain("contacts={siteConfig.contacts}");
+    expect(page).toContain("policies={siteConfig.policies}");
+    expect(modal).toContain("contacts={contacts}");
+    expect(modal).toContain("policies={policies}");
+    expect(bookingForm).toContain("policies.checkIn");
+    expect(bookingForm).toContain("policies.checkOut");
+  });
+
+  it("reuses one recovery path for API errors and slot conflicts", () => {
+    expect(bookingForm).toContain("function retrySlots()");
+    expect(bookingForm).toMatch(/response\.status === 409[\s\S]*retrySlots\(\)/);
+  });
+
+  it("marks provisional slot prices", () => {
+    expect(bookingForm).toContain('property.priceTemporary ? "Ориентировочно" : ""');
   });
 });
