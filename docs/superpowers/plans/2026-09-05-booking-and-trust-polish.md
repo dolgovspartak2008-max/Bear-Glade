@@ -134,14 +134,14 @@ git commit -m "fix: clarify booking stay intervals"
 
 ---
 
-### Task 2: Regression contract for the repaired visitor path
+## Regression test matrix distributed across Tasks 3–5
 
 **Files:**
 - Modify: `tests/ui-regressions.test.ts`
 
 **Interfaces:**
 - Consumes: source contracts in `app/page.tsx`, `app/globals.css`, `components/booking-form.tsx`, `components/booking-modal.tsx`, and `config/site.ts`.
-- Produces: failing tests for every audited UI defect before production edits.
+- Produces: failing tests for every audited UI defect immediately before the matching production edit in Tasks 3–5. This section is not dispatched or committed separately; each red test travels with its green implementation so every reviewed commit stays green.
 
 - [ ] **Step 1: Replace the obsolete mobile-grid assertion**
 
@@ -192,18 +192,11 @@ it("keeps critical booking copy readable", () => {
 });
 ```
 
-- [ ] **Step 3: Run the regression file and confirm failures are specific**
+- [ ] **Step 3: In each implementation task, run its new assertions and confirm the failures are specific**
 
 Run: `pnpm test -- tests/ui-regressions.test.ts`
 
-Expected: the new CTA, recovery, provisional-price, responsive-gallery, prop-flow, and typography assertions FAIL; unrelated existing assertions PASS.
-
-- [ ] **Step 4: Commit the red contract**
-
-```bash
-git add tests/ui-regressions.test.ts
-git commit -m "test: define repaired booking UX"
-```
+Expected: the assertions for the behavior about to be implemented FAIL; unrelated existing assertions PASS. Implement the matching production change immediately, rerun to GREEN, and commit tests with that production change.
 
 ---
 
