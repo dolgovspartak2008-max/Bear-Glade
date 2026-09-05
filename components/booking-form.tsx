@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { formatRussianPhone } from "@/lib/validation";
+import { formatStayInterval } from "@/lib/stay-format";
 
 type Property = { id: string; name: string; capacity: number; price: number };
 type Slot = { id: string; startsAt: string; endsAt: string; price: number; maxGuests: number };
@@ -56,7 +57,7 @@ export function BookingForm({ properties, timeZone, onSuccess }: { properties: P
     return () => window.removeEventListener("select-booking-property", selectProperty);
   }, [properties]);
 
-  const preparedSlots = useMemo(() => slots.map((slot) => ({ ...slot, label: `${new Intl.DateTimeFormat("ru-RU", { timeZone, day: "numeric", month: "long", weekday: "short" }).format(new Date(slot.startsAt))} · ${new Intl.DateTimeFormat("ru-RU", { timeZone, hour: "2-digit", minute: "2-digit" }).format(new Date(slot.startsAt))}–${new Intl.DateTimeFormat("ru-RU", { timeZone, hour: "2-digit", minute: "2-digit" }).format(new Date(slot.endsAt))}` })), [slots, timeZone]);
+  const preparedSlots = useMemo(() => slots.map((slot) => ({ ...slot, label: formatStayInterval(slot, timeZone).label })), [slots, timeZone]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
